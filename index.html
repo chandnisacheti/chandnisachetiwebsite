@@ -244,7 +244,7 @@
           <figure class="t-photo" style="--ar: 1120 / 960"><img src="assets/fig-ppg.png" alt="Bar chart comparing heart rate from my FFT pipeline with the reference library: 75 against 76.2 bpm in trial 1, and 100 against 99.6 bpm in trial 2" loading="lazy" decoding="async"></figure>
           <div class="t-body">
             <div class="t-head"><h4 class="t-hook">PPG heart rate</h4></div>
-            <p class="t-cap">I built a pulse oximeter from a MAX30102 sensor and a Feather M0, then engineered three heart-rate pipelines from scratch: event detection, autocorrelation and FFT. I benchmarked each against Maxim&#8217;s reference algorithm and matched every method to its clinical setting: beat-level HRV during sleep, accelerometer-fused FFT during exercise and ECG-checked detection at the bedside.</p>
+            <p class="t-cap">I prototyped a pulse oximeter from a MAX30102 sensor and a Feather M0, then engineered three heart-rate pipelines from scratch, each for a different use. I built event detection with derivative peak-finding and interbeat outlier rejection to deliver beat-level HRV for sleep tracking. I hardened autocorrelation against baseline drift and false short-lag peaks, so it needs no thresholds for quick clinical spot checks. Finally, I locked an FFT to the 41&#8211;176 bpm band, making it immune to drift for heart rate during exercise.</p>
             <p class="t-metric">FFT within 1.2 bpm of the reference</p>
           </div>
         </article>
