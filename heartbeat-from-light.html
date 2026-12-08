@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Three ways to read a heartbeat from light | Chandni Sacheti</title>
+<meta name="description" content="Chandni Sacheti is a neural engineer and founder. Her mission is to empower people to unlock their full potential.">
+<meta property="og:title" content="Chandni Sacheti">
+<meta property="og:description" content="Neural engineer and founder on a mission to empower people to unlock their full potential.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chandnisacheti.com/heartbeat-from-light.html">
+<meta property="og:site_name" content="Chandni Sacheti">
+<meta property="og:image" content="https://chandnisacheti.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Chandni Sacheti, Neural Engineer &amp; Founder">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://chandnisacheti.com/assets/og.jpg">
+<meta name="theme-color" content="#253C33">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=58">
+<style>.po-fig-chart{margin:2rem 0 2.4rem}.po-fig-chart img{display:block;width:100%;height:auto}.po-fig-chart figcaption,.po-fig-phone figcaption{margin-top:.8rem;font-size:.85rem;color:var(--cream-2);text-align:center}.po-body h2{font-family:var(--title);font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0;font-weight:400;font-size:1.6rem;letter-spacing:-.01em;margin:2.4rem 0 .8rem}.po-body ul{padding-left:1.2rem}.po-body li{margin:.5rem 0}</style>
+</head>
+<body class="page-stories page-post">
+<a class="skip" href="#main">Skip to content</a>
+<div class="glow" aria-hidden="true"><span class="glow-a"></span><span class="glow-b"></span></div>
+
+<header class="bar">
+  <div class="bar-inner">
+    <a class="brand" href="index.html">Chandni Sacheti</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu><span class="menu-lines" aria-hidden="true"></span><span class="menu-label">Menu</span></button>
+    <nav aria-label="Main" id="site-nav">
+      <ul>
+        <li><a href="index.html#about">My story</a></li>
+        <li><a href="blog.html" aria-current="page">Blog</a></li>
+        <li><a href="index.html#work">Work</a></li>
+        <li><a href="index.html#speaking">Speaking &amp; Features</a></li>
+        <li><a href="index.html#book" class="nav-cta">Book a chat</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="po">
+  <article class="po-art">
+    <a class="po-back" href="blog.html">&#8592; Blog</a>
+    <p class="st-kicker">Build log</p>
+    <h1 class="po-h">Three ways to read a heartbeat from light</h1>
+    <div class="po-body">
+      <p>The first time I ran my autocorrelation code, it told me my heart rate was zero. My finger was on the sensor, the signal on my screen was clearly pulsing, and yet the algorithm could not find a single beat.</p>
+      <p>That moment came halfway through a project at Columbia. I had built a pulse oximeter from a MAX30102 sensor and an Adafruit Feather M0, and my goal was to calculate heart rate three different ways: event detection, autocorrelation and the fast Fourier transform (FFT). Each pipeline had to land as close as possible to the reference values from Maxim&#8217;s heart-rate library.</p>
+      <figure class="po-fig-phone" style="max-width:20rem"><img style="width:100%;height:auto" src="assets/ppg-prototype.jpg" alt="A breadboard with a MAX30102 sensor and an Adafruit Feather M0 wired together with jumper wires" loading="lazy" decoding="async"><figcaption>The prototype: a MAX30102 PPG sensor talking to a Feather M0 over I2C.</figcaption></figure>
+      <h2>The device</h2>
+      <p>The MAX30102 shines a red and an infrared LED into the fingertip, and a photodetector measures how much light comes back. Its built-in analog-to-digital converter turns that light into numbers and sends them to the Feather over I2C. From the AC and DC components of the red and infrared signals, I calculated blood oxygen (SpO2). From there, I built the three heart-rate pipelines.</p>
+      <h2>Event detection: the intuitive one</h2>
+      <p>Event detection finds each beat directly. My code marks a peak wherever the derivative crosses zero from positive to negative above a threshold, then turns the time between peaks, the interbeat interval, into heart rate. It is fast and light to compute, and it is the only method of the three that gives beat-to-beat intervals and therefore HRV.</p>
+      <p>However, it is also the most fragile. One missed beat, or one noise spike counted as a beat, distorts the interval and the heart rate jumps. I spent a long time tuning thresholds and added outlier rejection, so that a new interval only counts if it falls within 30% of the running average.</p>
+      <h2>Autocorrelation: the zero</h2>
+      <p>Autocorrelation slides a copy of the signal over itself and scores how well the two line up at each shift. The best-scoring shift is the length of one beat. Because it uses the whole window and normalizes every score between &#8722;1 and +1, it works on weak and strong pulses alike, with no amplitude thresholds to tune.</p>
+      <p>This was the method that told me my heart rate was zero. Slow baseline drift was dominating the signal, so no clear peak appeared. Therefore, I switched to the derivative of the signal, which removed the drift. However, the derivative amplified fast noise and created false peaks at short lags, around 150 bpm, so I moved to a two-sample slope. Even then, some readings came out at 42&#8211;44 bpm, exactly half my true rate, because the signal also lines up with itself after two beats. Hence, I treat autocorrelation as a cross-check rather than the main answer.</p>
+      <h2>FFT: the accurate one</h2>
+      <p>The FFT breaks the signal into its component frequencies. My pipeline searches only the plausible band, about 41 to 176 bpm, picks the tallest peak and multiplies its frequency by 60. Slow drift sits below that band, so it is ignored for free. The FFT was the least intuitive method to build, yet it needed the least tuning and gave the most accurate results.</p>
+      <figure class="po-fig-chart"><img src="assets/fig-ppg.png" alt="Bar chart comparing heart rate from my FFT pipeline with the reference library: 75 against 76.2 bpm in trial 1, and 100 against 99.6 bpm in trial 2" loading="lazy" decoding="async"><figcaption>My FFT pipeline against the reference library, within 1.2 bpm in both trials.</figcaption></figure>
+      <p>Its cost is time. The FFT reports one average per window, so it responds more slowly and gives no HRV.</p>
+      <h2>Which method belongs in which device</h2>
+      <p>The most useful part of the project was deciding where each method belongs, and how it would fail there.</p>
+      <ul>
+        <li><strong>Sleep tracking:</strong> event detection, because wearables need HRV and the wearer is mostly still. It breaks when you roll over and a motion spike is counted as a beat.</li>
+        <li><strong>Exercise:</strong> the FFT paired with an accelerometer, because frequency separates the heartbeat from the rhythm of an arm swing. It breaks when your cadence lands near your heart rate, around 2.5 Hz, and the FFT picks the motion peak.</li>
+        <li><strong>Bedside monitoring:</strong> event detection cross-checked with ECG, because a 10-second delay in catching a sudden drop could be fatal, and rhythms like atrial fibrillation need beat-by-beat values. It breaks when a patient is shivering, agitated or being moved.</li>
+        <li><strong>Spot checks before a procedure:</strong> autocorrelation, because it works across patients without retuning, and a short recording would give the FFT poor frequency resolution.</li>
+      </ul>
+      <h2>What it taught me</h2>
+      <p>I started the project looking for the best algorithm. I finished it convinced there isn&#8217;t one. The right method depends on the patient, the setting and the cost of being wrong. That is the question I want to keep asking as I build medical devices: not only whether a signal is accurate, but whether it is accurate where it matters.</p>
+    </div>
+  </article>
+  <nav class="po-more" aria-label="More stories">
+    <p class="label">More stories</p>
+    <div class="po-more-grid">
+      <a class="po-next" href="under-the-door.html"><span class="st-kicker">How I got into neurotech</span><span class="po-next-t">Under the door</span></a>
+      <a class="po-next" href="daily-podcast.html"><span class="st-kicker">Build log &amp; guide</span><span class="po-next-t">I built my own morning podcast</span></a>
+    </div>
+  </nav>
+</main>
+
+<footer class="sp-foot"><a href="index.html">&#8592; Back to chandnisacheti.com</a></footer>
+<script src="main.js?v=6" defer></script>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/motion.js?v=1" defer></script>
+<script type="module" src="assets/bg.js?v=14"></script>
+</body>
+</html>
