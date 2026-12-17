@@ -845,3 +845,7 @@ body::after { content: ""; position: fixed; inset: -50%; z-index: 60; pointer-ev
 .hand-hover { outline: 1px solid rgba(228,223,243,.6); outline-offset: 3px; }
 .hand-panel p { margin: 0; padding: .6rem .7rem .7rem; font-size: .72rem; line-height: 1.45; color: var(--cream-2); }
 @media print { .hand-btn, .hand-panel { display: none; } }
+/* fNIRS wide chart tile: show the whole chart */
+.board > .b-fnirs > .t-photo { max-height: none !important; min-height: 0 !important; aspect-ratio: 1120 / 960; flex: 0 0 42% !important; }
+.board > .b-fnirs > .t-photo img { object-fit: contain; height: 100%; }
+@media (max-width: 700px) { .board > .b-fnirs > .t-photo { flex-basis: auto !important; width: 100%; } }

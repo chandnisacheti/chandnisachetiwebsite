@@ -20,7 +20,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=58">
+<link rel="stylesheet" href="styles.css?v=59">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -160,6 +160,19 @@
             <div class="t-head"><h4 class="t-hook">tFUS</h4><span class="t-when">2024&#8211;25</span></div>
             <p class="t-cap">Built MATLAB data pipelines and ran neuropsychological assessments (ToPF, BVMT, RAVLT) to support transcranial focused ultrasound neuromodulation research in Parkinson&#8217;s disease and MCI.</p>
             <p class="t-credit">Research Assistant, Kuhn Lab, UCLA</p>
+          </div>
+        </article>
+        </div>
+      </div>
+      <div class="group">
+        <p class="group-label">Projects</p>
+        <div class="board">
+        <article class="tile s12 b-side b-fig b-fnirs">
+          <figure class="t-photo" style="--ar: 1120 / 960"><img src="assets/fig-fnirs.png" alt="Bar chart of peak contrast-to-noise ratio for a wearable fNIRS probe: 690 plus 830 nm reaches 2.5 at 28 mm, 760 plus 850 nm reaches 2.1 at 27 mm, and 800 plus 850 nm reaches 0.95 at 25 mm, below the line where a signal is visible in a single sample" loading="lazy" decoding="async"></figure>
+          <div class="t-body">
+            <div class="t-head"><h4 class="t-hook">Wearable fNIRS probe</h4><span class="t-when">2026</span></div>
+            <p class="t-cap">I designed a wearable fNIRS brain-sensing probe in simulation. I built a Monte Carlo photon-transport engine in Python, accelerated with Numba, that traces 100 million photons per wavelength through a five-layer model of the adult head, and validated it against diffusion theory to within 5%. I then optimized the two choices that define the device: LED-to-detector distance and wavelength pair, scored on brain sensitivity, hemoglobin crosstalk and signal-to-noise at the skin safety limit with realistic wearable noise. The result is a recommended design: a 30 mm long channel, an 8.4 mm short channel to subtract the scalp, and a 690 + 830 nm wavelength pair.</p>
+            <p class="t-metric">17% higher signal-to-noise than the industry-standard pair, with 0.6% crosstalk</p>
           </div>
         </article>
         </div>
