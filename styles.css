@@ -847,4 +847,4 @@ body::after { content: ""; position: fixed; inset: -50%; z-index: 60; pointer-ev
 @media print { .hand-btn, .hand-panel { display: none; } }
 
 /* fNIRS wide diagram tile */
-@media (min-width: 701px) { .board > .b-fnirs.b-side > .t-photo { flex: 0 0 52% !important; aspect-ratio: 380 / 250; max-height: none !important; } .board > .b-fnirs .t-cap { font-size: 1.05rem; } }
+@media (min-width: 701px) { .board > .b-fnirs.b-side > .t-photo { flex: 0 0 38% !important; aspect-ratio: 380 / 250; max-height: none !important; } .board > .b-fnirs .t-cap { font-size: 1.05rem; } }
